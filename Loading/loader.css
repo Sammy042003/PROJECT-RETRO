@@ -1,0 +1,238 @@
+/* ============================================
+   PROJECT RETRO — loader.css
+   Full-screen CRT boot/loading screen styles.
+   Shown on page open, dismissed after 100%.
+   ============================================ */
+
+/* ── BODY RESET FOR loading.html ──
+   loading.html is a standalone page — it needs
+   its own body styles so there is no white flash.
+*/
+*, *::before, *::after {
+  margin     : 0;
+  padding    : 0;
+  box-sizing : border-box;
+}
+
+html, body {
+  width      : 100%;
+  height     : 100%;
+  background : #020a02;
+  overflow   : hidden;
+  cursor     : crosshair;
+}
+
+/* ── LOADER OVERLAY ──
+   position: fixed + inset: 0 = fills the screen.
+   transition is used for the CRT power-off shrink
+   animation when .hide is added by loader.js
+*/
+#boot-screen {
+  position        : fixed;
+  inset           : 0;
+  background      : #020a02;
+  z-index         : 99999;
+  display         : flex;
+  flex-direction  : column;
+  align-items     : center;
+  justify-content : center;
+  font-family     : 'Press Start 2P', monospace;
+  cursor          : crosshair;
+  /* Fade-out transition — triggered by JS adding .hide class */
+  transition      : opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Scanlines on the boot screen itself */
+#boot-screen::before {
+  content    : '';
+  position   : fixed;
+  inset      : 0;
+  background : repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 2px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  pointer-events : none;
+  z-index        : 1;
+}
+
+/* Vignette */
+#boot-screen::after {
+  content    : '';
+  position   : fixed;
+  inset      : 0;
+  background : radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+  pointer-events : none;
+  z-index        : 1;
+}
+
+/* All inner content sits above the scanline/vignette pseudo-elements */
+#boot-screen .boot-inner {
+  position   : relative;
+  z-index    : 2;
+  text-align : center;
+  width      : 100%;
+  max-width  : 560px;
+  padding    : 0 32px;
+}
+
+/* ── LOGO BLOCK ── */
+.boot-logo {
+  margin-bottom : 10px;
+}
+
+.boot-logo-sub {
+  font-size      : clamp(10px, 2vw, 13px);
+  color          : #ffb800;
+  letter-spacing : 16px;
+  margin-bottom  : 8px;
+  animation      : boot-flicker 5s infinite;
+}
+
+.boot-logo-main {
+  font-size      : clamp(32px, 8vw, 72px);
+  color          : #00ff41;
+  text-shadow    : 0 0 10px #00ff41, 0 0 30px #00ff4144, 0 0 60px #00ff4122;
+  letter-spacing : 8px;
+  line-height    : 1.1;
+  animation      : boot-flicker-slow 7s infinite;
+}
+
+/* ── DIVIDER ── */
+.boot-divider {
+  width      : 280px;
+  height     : 2px;
+  background : linear-gradient(90deg, transparent, #00ff41, transparent);
+  margin     : 28px auto;
+  box-shadow : 0 0 10px #00ff41, 0 0 20px #00ff4144;
+}
+
+/* ── STATUS LINE ── */
+.boot-status {
+  font-family    : 'VT323', monospace;
+  font-size      : 20px;
+  color          : #00a82b;
+  letter-spacing : 3px;
+  margin-bottom  : 32px;
+  min-height     : 28px;
+}
+
+/* ── PROGRESS BAR TRACK ── */
+.boot-bar-wrap {
+  position      : relative;
+  width         : 100%;
+  margin-bottom : 14px;
+}
+
+.boot-bar-track {
+  width         : 100%;
+  height        : 12px;
+  border        : 2px solid #00a82b;
+  position      : relative;
+  overflow      : hidden;
+  background    : transparent;
+}
+
+/* Ticks inside the bar track (decorative) */
+.boot-bar-track::before {
+  content    : '';
+  position   : absolute;
+  inset      : 0;
+  background : repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(0, 0, 0, 0.4) 18px,
+    rgba(0, 0, 0, 0.4) 20px
+  );
+  z-index : 2;
+}
+
+.boot-bar-fill {
+  height     : 100%;
+  width      : 0%;
+  background : #00ff41;
+  box-shadow : 0 0 10px #00ff41, 0 0 20px #00ff4166;
+  transition : width 0.05s linear;
+  position   : relative;
+  z-index    : 1;
+}
+
+/* Bright leading edge on the fill */
+.boot-bar-fill::after {
+  content    : '';
+  position   : absolute;
+  right      : 0;
+  top        : 0;
+  bottom     : 0;
+  width      : 6px;
+  background : #ffffff88;
+}
+
+/* ── PERCENTAGE LABEL ── */
+.boot-pct {
+  font-size      : 12px;
+  color          : #ffb800;
+  letter-spacing : 4px;
+  text-shadow    : 0 0 8px #ffb800;
+  margin-bottom  : 48px;
+}
+
+/* ── BOTTOM SYSTEM INFO ── */
+.boot-sysinfo {
+  font-family    : 'VT323', monospace;
+  font-size      : 15px;
+  color          : #003d10;
+  letter-spacing : 2px;
+  line-height    : 1.8;
+}
+
+.boot-sysinfo span { color: #00a82b; }
+
+/* ── HIDE STATE (triggered by JS) ──
+   Shrinks the screen to a horizontal line
+   then fades out — classic CRT power-off effect.
+*/
+#boot-screen.hide {
+  opacity   : 0;
+  transform : scaleY(0.04);
+}
+
+/* ── KEYFRAME ANIMATIONS ── */
+@keyframes boot-flicker {
+  0%, 94%, 100% { opacity: 1; }
+  95%            { opacity: 0.7; }
+  96%            { opacity: 1; }
+  97%            { opacity: 0.4; }
+  98%            { opacity: 1; }
+}
+
+@keyframes boot-flicker-slow {
+  0%, 90%, 100% { opacity: 1; }
+  91%            { opacity: 0.85; }
+  93%            { opacity: 1; }
+  95%            { opacity: 0.6; }
+  97%            { opacity: 1; }
+}
+
+/* Blinking cursor after status text */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.boot-cursor {
+  display    : inline-block;
+  width      : 10px;
+  height     : 16px;
+  background : #00ff41;
+  margin-left: 4px;
+  vertical-align: middle;
+  animation  : cursor-blink 0.8s step-start infinite;
+}
