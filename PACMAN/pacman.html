@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PAC-MAN — PROJECT RETRO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <link rel="stylesheet" href="../PACMAN/pacman.css"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <!-- START SCREEN -->
+  <div class="start-screen" id="start-screen">
+    <div class="start-pixels">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="start-logo-sub">PROJECT RETRO</div>
+    <div class="start-logo-main">PAC-MAN</div>
+    <div class="start-divider"></div>
+    <div class="start-question">IS THIS YOUR FIRST TIME<br/>PLAYING PAC-MAN?</div>
+    <div class="start-options">
+      <button class="start-btn first-time" onclick="window.pacmanUI.chooseTutorial()">
+        <span class="start-btn-tag">YES</span>
+        <span class="start-btn-label">FIRST TIME</span>
+        <span class="start-btn-desc">Watch AI with<br/>step-by-step tutorial</span>
+      </button>
+      <button class="start-btn veteran" onclick="window.pacmanUI.chooseDirectPlay()">
+        <span class="start-btn-tag">NO</span>
+        <span class="start-btn-label">I KNOW HOW</span>
+        <span class="start-btn-desc">Skip tutorial &amp;<br/>play directly</span>
+      </button>
+    </div>
+    <div class="start-pixels">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="game-header">
+    <a href="../index.html" class="back-btn"
+       onclick="window.speechSynthesis&&window.speechSynthesis.cancel()">◀ LOBBY</a>
+    <div class="game-title">PAC-MAN</div>
+    <div class="game-mode-label" id="mode-label">AI TUTORIAL</div>
+  </div>
+
+  <!-- GAME AREA -->
+  <div class="game-area" id="game-area" style="display:none;">
+
+    <canvas id="pacman-canvas"></canvas>
+
+    <!-- Instruction panel -->
+    <div class="instruction-panel" id="instruction-panel">
+      <div class="instr-header">
+        <div class="instr-eyebrow" id="instr-step">STEP 1 / 8</div>
+        <button class="mute-btn" id="mute-btn" onclick="window.pacmanUI.toggleMute()">
+          <span id="mute-icon">🔊</span>
+        </button>
+      </div>
+      <div class="instr-title" id="instr-title">LOADING...</div>
+      <div class="instr-divider"></div>
+      <div class="instr-body" id="instr-body"></div>
+      <div class="instr-prompt" id="instr-prompt">▶ PRESS ANY KEY TO START ◀</div>
+      <div class="tutorial-end" id="tutorial-end">
+        <div class="tutorial-end-msg" id="tutorial-end-msg"></div>
+        <div class="tutorial-end-btns">
+          <button class="tut-play-btn" onclick="window.pacmanUI.switchToPlayerMode()">▶ PLAY NOW</button>
+          <button class="tut-restart-btn" onclick="window.pacmanUI.restartTutorial()">↺ RESTART</button>
+        </div>
+      </div>
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+    </div>
+
+    <!-- Controls panel -->
+    <div class="controls-panel" id="controls-panel" style="display:none;">
+      <div class="controls-header"><span class="controls-title">CONTROLS</span></div>
+      <div class="scores-divider"></div>
+      <div class="controls-list">
+        <div class="ctrl-row"><div class="ctrl-badge">↑</div><div class="ctrl-action">MOVE UP</div></div>
+        <div class="ctrl-row"><div class="ctrl-badge">↓</div><div class="ctrl-action">MOVE DOWN</div></div>
+        <div class="ctrl-row"><div class="ctrl-badge">←</div><div class="ctrl-action">MOVE LEFT</div></div>
+        <div class="ctrl-row"><div class="ctrl-badge">→</div><div class="ctrl-action">MOVE RIGHT</div></div>
+        <div class="ctrl-row"><div class="ctrl-badge">P</div><div class="ctrl-action">PAUSE</div></div>
+        <div class="ctrl-row"><div class="ctrl-badge">R</div><div class="ctrl-action">RESTART</div></div>
+      </div>
+      <div class="scores-divider" style="margin-top:14px;"></div>
+      <div class="ctrl-stats">
+        <div class="ctrl-stat-row">
+          <span class="ctrl-stat-label">SCORE</span>
+          <span class="ctrl-stat-value" id="live-score">000000</span>
+        </div>
+        <div class="ctrl-stat-row">
+          <span class="ctrl-stat-label">BEST</span>
+          <span class="ctrl-stat-value amber" id="live-best">000000</span>
+        </div>
+      </div>
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+    </div>
+
+    <!-- Scores panel -->
+    <div class="scores-panel" id="scores-panel">
+      <div class="scores-header">
+        <span class="scores-title">TOP SCORES</span>
+        <span class="scores-count">10 SLOTS</span>
+      </div>
+      <div class="scores-divider"></div>
+      <div class="scores-list" id="scores-list"></div>
+      <div class="scores-divider" style="margin-top:10px;"></div>
+      <div class="scores-actions">
+        <button class="scores-export-btn" onclick="window.pacmanUI.exportScoresCSV()">↓ EXPORT CSV</button>
+        <button class="scores-clear-btn" onclick="window.pacmanUI.clearScores()">✕ CLEAR</button>
+      </div>
+      <div class="confirm-modal" id="confirm-modal">
+        <div class="confirm-box">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="confirm-title">⚠ CLEAR SCORES</div>
+          <div class="confirm-divider"></div>
+          <div class="confirm-msg">THIS WILL DELETE ALL<br/>SAVED SCORES.<br/>ARE YOU SURE?</div>
+          <div class="confirm-btns">
+            <button class="confirm-yes" onclick="window.pacmanUI.confirmClear()">YES, CLEAR</button>
+            <button class="confirm-no" onclick="window.pacmanUI.cancelClear()">CANCEL</button>
+          </div>
+        </div>
+      </div>
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+    </div>
+
+  </div><!-- /game-area -->
+
+  <button class="play-btn" id="play-btn" onclick="window.pacmanUI.switchToPlayerMode()">
+    ▶ TAKE OVER — PLAY NOW
+  </button>
+
+  <script src="../PACMAN/js/pacman-engine.js"></script>
+  <script src="../PACMAN/js/pacman-ai.js"></script>
+  <script src="../PACMAN/js/pacman-ui.js"></script>
+  <script>
+    window.pacmanUI = new PacManUI('pacman-canvas');
+    window.pacmanUI.init();
+  </script>
+</body>
+</html>

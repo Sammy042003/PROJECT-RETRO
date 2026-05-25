@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT RETRO — LOADING</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Loading screen styles -->
+  <link rel="stylesheet" href="../Loading/loader.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       BOOT SCREEN
+       This entire page IS the loading screen.
+       loader.js runs the boot sequence here,
+       then redirects to index.html at 100%.
+       ═══════════════════════════════════════ -->
+
+  <div id="boot-screen">
+    <div class="boot-inner">
+
+      <!-- ── LOGO ── -->
+      <div class="boot-logo">
+        <div class="boot-logo-sub">PROJECT</div>
+        <div class="boot-logo-main">RETRO</div>
+      </div>
+
+      <div class="boot-divider"></div>
+
+      <!-- ── STATUS LINE (typed out by loader.js) ── -->
+      <div class="boot-status">
+        <span id="boot-status-text"></span><span class="boot-cursor"></span>
+      </div>
+
+      <!-- ── PROGRESS BAR ── -->
+      <div class="boot-bar-wrap">
+        <div class="boot-bar-track">
+          <div class="boot-bar-fill" id="boot-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- ── PERCENTAGE LABEL ── -->
+      <div class="boot-pct" id="boot-pct-label">0%</div>
+
+      <!-- ── SYSTEM INFO ── -->
+      <div class="boot-sysinfo">
+        <span>SYS</span> PROJECT-RETRO-v1.0 &nbsp;|&nbsp; <span>BUILD</span> 2025.01<br />
+        <span>CPU</span> AI-AGENT-CORE &nbsp;|&nbsp; <span>DISPLAY</span> CRT-PHOSPHOR<br />
+        <span>GAMES</span> TETRIS / SNAKE / PAC-MAN / SPACE INVADERS
+      </div>
+
+    </div>
+  </div>
+
+  <!-- If JS is disabled, redirect via meta tag after 8s -->
+  <noscript>
+    <meta http-equiv="refresh" content="8;url=../index.html" />
+  </noscript>
+
+  <!-- loader.js handles the animation + redirect -->
+  <script src="../Loading/loader.js"></script>
+
+  <!-- Skip link: visible only if something goes wrong -->
+  <style>
+    .skip-link {
+      position   : fixed;
+      bottom     : 20px;
+      left       : 50%;
+      transform  : translateX(-50%);
+      font-family: 'Press Start 2P', monospace;
+      font-size  : 8px;
+      color      : #003d10;
+      text-decoration: none;
+      letter-spacing : 2px;
+      z-index    : 100000;
+      transition : color 0.3s;
+    }
+    .skip-link:hover { color: #00a82b; }
+  </style>
+  <a class="skip-link" href="../index.html">SKIP → ENTER SITE</a>
+
+</body>
+</html>

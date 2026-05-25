@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT RETRO</title>
+
+  <!-- Google Fonts: arcade pixel font + VT323 terminal font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Noise texture overlay (rendered via CSS background-image) -->
+  <!-- Matrix rain background canvas -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <div class="noise"></div>
+
+  <!-- CRT boot animation wrapper -->
+  <div class="crt-boot">
+
+    <!-- ═══════════════════════════════════════
+         MARQUEE BAR
+         Scrolling ticker across the very top
+         ═══════════════════════════════════════ -->
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <span>PROJECT RETRO</span>
+        <span class="marquee-dot">★</span>
+        <span>INSERT COIN</span>
+        <span class="marquee-dot">★</span>
+        <span>TETRIS</span>
+        <span class="marquee-dot">★</span>
+        <span>SNAKE</span>
+        <span class="marquee-dot">★</span>
+        <span>PAC-MAN</span>
+        <span class="marquee-dot">★</span>
+        <span>SPACE INVADERS</span>
+        <span class="marquee-dot">★</span>
+        <span>AI POWERED ARCADE</span>
+        <span class="marquee-dot">★</span>
+        <!-- Duplicate for seamless loop -->
+        <span>PROJECT RETRO</span>
+        <span class="marquee-dot">★</span>
+        <span>INSERT COIN</span>
+        <span class="marquee-dot">★</span>
+        <span>TETRIS</span>
+        <span class="marquee-dot">★</span>
+        <span>SNAKE</span>
+        <span class="marquee-dot">★</span>
+        <span>PAC-MAN</span>
+        <span class="marquee-dot">★</span>
+        <span>SPACE INVADERS</span>
+        <span class="marquee-dot">★</span>
+        <span>AI POWERED ARCADE</span>
+        <span class="marquee-dot">★</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         HERO SECTION
+         Title, tagline, pixel decoration
+         ═══════════════════════════════════════ -->
+    <section class="hero">
+      <div class="hero-eyebrow">★ WELCOME TO ★</div>
+
+      <h1 class="hero-title">
+        <span class="project">PROJECT</span>
+        <span class="retro">RETRO</span>
+      </h1>
+
+      <div class="hero-divider"></div>
+
+      <p class="hero-sub">
+        AI-POWERED RETRO ARCADE<br />
+        WATCH THE AI PLAY. THEN BEAT IT.
+      </p>
+
+      <!-- Decorative pixel row -->
+      <div class="pixel-row">
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+        <div class="pixel"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         STATS BAR
+         Live system status indicators
+         ═══════════════════════════════════════ -->
+    <div class="stats-bar">
+      <div class="stat-cell">
+        <div class="stat-label">GAMES</div>
+        <div class="stat-value">04</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">AI AGENT</div>
+        <div class="stat-value">ONLINE</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">HI-SCORE</div>
+        <div class="stat-value" id="hiscore">00000</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">STATUS</div>
+        <div class="stat-value">READY</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         GAME CARDS GRID
+         One card per game with live canvas preview
+         ═══════════════════════════════════════ -->
+    <p class="section-label" id="select-game-label">SELECT GAME</p>
+
+    <div class="games-grid" id="games">
+
+      <!-- ── TETRIS ── -->
+      <div class="game-card" onclick="selectGame('tetris')">
+        <div class="card-preview" id="preview-tetris">
+          <canvas id="canvas-tetris"></canvas>
+        </div>
+        <div class="card-body">
+          <div class="card-number">GAME 01</div>
+          <div class="card-title">TETRIS</div>
+          <div class="card-desc">
+            STACK THE BLOCKS.<br />
+            CLEAR THE LINES.<br />
+            DON'T LET IT REACH TOP.
+          </div>
+          <div class="card-tags">
+            <span class="tag">PUZZLE</span>
+            <span class="tag amber">CLASSIC</span>
+          </div>
+          <button class="card-btn">▶ PLAY NOW</button>
+        </div>
+      </div>
+
+      <!-- ── SNAKE ── -->
+      <div class="game-card" onclick="selectGame('snake')">
+        <div class="card-preview" id="preview-snake">
+          <canvas id="canvas-snake"></canvas>
+        </div>
+        <div class="card-body">
+          <div class="card-number">GAME 02</div>
+          <div class="card-title">SNAKE</div>
+          <div class="card-desc">
+            EAT THE FOOD.<br />
+            GROW LONGER.<br />
+            DON'T HIT YOURSELF.
+          </div>
+          <div class="card-tags">
+            <span class="tag">ARCADE</span>
+            <span class="tag amber">CLASSIC</span>
+          </div>
+          <button class="card-btn">▶ PLAY NOW</button>
+        </div>
+      </div>
+
+      <!-- ── PAC-MAN ── -->
+      <div class="game-card" onclick="selectGame('pacman')">
+        <div class="card-preview" id="preview-pacman">
+          <canvas id="canvas-pacman"></canvas>
+        </div>
+        <div class="card-body">
+          <div class="card-number">GAME 03</div>
+          <div class="card-title">PAC-MAN</div>
+          <div class="card-desc">
+            EAT ALL DOTS.<br />
+            DODGE THE GHOSTS.<br />
+            EAT POWER PELLETS.
+          </div>
+          <div class="card-tags">
+            <span class="tag">MAZE</span>
+            <span class="tag amber">CLASSIC</span>
+          </div>
+          <button class="card-btn">▶ PLAY NOW</button>
+        </div>
+      </div>
+
+      <!-- ── SPACE INVADERS ── -->
+      <div class="game-card" onclick="selectGame('space')">
+        <div class="card-preview" id="preview-space">
+          <canvas id="canvas-space"></canvas>
+        </div>
+        <div class="card-body">
+          <div class="card-number">GAME 04</div>
+          <div class="card-title">SPACE INVADERS</div>
+          <div class="card-desc">
+            SHOOT THE ALIENS.<br />
+            DEFEND EARTH.<br />
+            SURVIVE THE WAVES.
+          </div>
+          <div class="card-tags">
+            <span class="tag">SHOOTER</span>
+            <span class="tag amber">CLASSIC</span>
+          </div>
+          <button class="card-btn">▶ PLAY NOW</button>
+        </div>
+      </div>
+
+    </div><!-- /games-grid -->
+
+    <!-- ═══════════════════════════════════════
+         HOW IT WORKS
+         4-step flow explanation
+         ═══════════════════════════════════════ -->
+    <p class="section-label">HOW IT WORKS</p>
+
+    <div class="how-section">
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">STEP 01</div>
+          <span class="step-icon">AI</span>
+          <div class="step-title">AI DEMO<br />MODE</div>
+          <div class="step-arrow">▶</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">STEP 02</div>
+          <span class="step-icon">🔊</span>
+          <div class="step-title">VOICE<br />TUTORIAL</div>
+          <div class="step-arrow">▶</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">STEP 03</div>
+          <span class="step-icon">🎮</span>
+          <div class="step-title">YOUR<br />TURN</div>
+          <div class="step-arrow">▶</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">STEP 04</div>
+          <span class="step-icon">★</span>
+          <div class="step-title">BEAT THE<br />HI-SCORE</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         CTA SECTION
+         Coin insert prompt + start button
+         ═══════════════════════════════════════ -->
+    <section class="cta-section">
+      <div class="coin-insert">▶ INSERT COIN TO CONTINUE ◀</div>
+      <a class="cta-btn" onclick="startGameTransition(event)">START GAME</a>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════ -->
+    <footer class="footer">
+      <div class="footer-text">PROJECT RETRO <span>v1.0</span></div>
+      <div class="footer-text"><span>POWERED BY AI</span> // BUILT WITH ❤ + CANVAS</div>
+      <div class="footer-text">© 2025 <span>ALL RIGHTS RESERVED</span></div>
+    </footer>
+
+  </div><!-- /crt-boot -->
+
+  <!-- Canvas game previews -->
+  <script src="js/previews.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/previews.js"></script>
+  <script src="js/matrix.js"></script>
+
+</body>
+</html> 
